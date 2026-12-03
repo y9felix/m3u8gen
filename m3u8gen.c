@@ -256,6 +256,20 @@ read_tags(FILE *f, struct tag *tp)
 		read_v1(f, tp);
 }
 
+static void
+put_uri_path(const char *path)
+{
+	const unsigned char *p;
+
+	for (p = (const unsigned char *)path; *p != '\0'; p++) {
+		if (*p == '%' || *p == '#' || *p == '?')
+			printf("%%%02X", *p);
+		else
+			putchar(*p);
+	}
+	putchar('\n');
+}
+
 static int
 process_file(const char *path)
 {
@@ -281,9 +295,10 @@ process_file(const char *path)
 		decode_tag(tag.title, sizeof(tag.title), (const unsigned char *)base, blen, ENC_UTF8);
 	}
 	if (tag.artist[0])
-		printf("#EXTINF:-1,%s - %s\n%s\n", tag.artist, tag.title, path);
+		printf("#EXTINF:-1,%s - %s\n", tag.artist, tag.title);
 	else
-		printf("#EXTINF:-1,%s\n%s\n", tag.title, path);
+		printf("#EXTINF:-1,%s\n", tag.title);
+	put_uri_path(path);
 	return 0;
 }
 
