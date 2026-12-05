@@ -1,5 +1,5 @@
 PROG = m3u8gen
-VERSION = 1.0.0
+VERSION = 1.0.1
 PREFIX ?= $(HOME)/.local
 
 CC = cc
