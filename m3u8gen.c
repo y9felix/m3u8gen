@@ -24,7 +24,8 @@ struct tag {
 static void
 trim(char *s)
 {
-	char *p, *start;
+	char *p;
+	char *start;
 
 	start = s;
 	while (*start && (unsigned char)*start <= ' ')
@@ -275,7 +276,8 @@ process_file(const char *path)
 {
 	FILE *f;
 	struct tag tag;
-	const char *base, *dot;
+	const char *base;
+	const char *dot;
 	size_t blen;
 
 	if (!(f = fopen(path, "rbe"))) {
